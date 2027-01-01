@@ -1,4 +1,3 @@
-
 /* clk_gen_tb.v
  * Copyright (c) 2024 Samuel Ellicott
  * SPDX-License-Identifier: Apache-2.0
@@ -41,11 +40,33 @@ module clk_gen_tb ();
   reg clk = 0;
   reg reset_n = 0;
   reg ena = 1;
+  reg refclk = 0;
 
   reg run_timeout_counter;
   reg [15:0] timeout_counter = 0;
 
-  // setup top level testbench signals
+  wire clk_1hz_stb;
+  wire clk_slow_set_stb;
+  wire clk_fast_set_stb;
+  wire debounce_stb;
+
+  // setup top level testbench 
+
+
+  clk_gen clk_gen_inst(
+    // global signals
+    .i_reset_n(reset_n),
+    .i_clk(clk),
+    // Strobe from 32,768 Hz reference clock
+    .i_refclk(refclk),
+    // output strobe signals
+    .o_1hz_stb(clk_1hz_stb),      // refclk / 2^15 -> 1Hz
+    .o_slow_set_stb(clk_slow_set_stb), // refclk / 2^14 -> 2Hz
+    .o_fast_set_stb(clk_fast_set_stb), // refclk / 2^12 -> 8Hz
+    .o_debounce_stb(debounce_stb)  // refclk / 2^4  -> 4.096KHz
+  );
+
+  
 
   // TODO: Add signals here
 
@@ -60,8 +81,10 @@ module clk_gen_tb ();
     $display("Clock Strobe Generation Testbench");
     init();
 
-    // TODO: Run all our tests here
-    generic_task(TIMEOUT);
+  for (i = 0; i < 1000; i = i + 1) begin
+    @(posedge clk);
+    $display("%0d", clk_1hz_stb);
+  end
 
     test_done = 1;
     // exit the simulator
@@ -70,9 +93,10 @@ module clk_gen_tb ();
 
   // System Clock 
   localparam CLK_HALF_PERIOD = CLK_PERIOD / 2;
-  always #(CLK_HALF_PERIOD) begin
-    clk <= ~clk;
-  end
+  always #(CLK_HALF_PERIOD) clk <= ~clk;
+
+  localparam REFCLK_HALF_PERIOD = 4 * CLK_PERIOD;
+  always #(REFCLK_HALF_PERIOD) refclk <= ~refclk;
 
   // Timeout Clock
   always @(posedge clk) begin
@@ -147,5 +171,7 @@ module clk_gen_tb ();
       $finish;
     end
   endtask
+
+  integer i;
 
 endmodule

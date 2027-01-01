@@ -39,6 +39,58 @@ output wire o_slow_set_stb;
 output wire o_fast_set_stb;
 output wire o_debounce_stb;
 
+wire refclk_stb;
+
+stb_gen refclk_stb_inst (
+  .i_reset_n(i_reset_n),
+  .i_clk(i_clk),
+
+  .i_sig(i_refclk),
+  .o_sig_stb(refclk_stb)
+
+);
+
+
 // TODO: Implement strobe output signals
+
+reg [14:0] counter;
+always @(posedge i_clk) begin
+  if (refclk_stb) begin
+    counter <= counter + 15'd1;
+  end
+  if (!i_reset_n) begin
+    counter <= 15'b0;
+  end
+end
+
+assign o_1hz_stb = counter[2];
+
+endmodule
+
+
+module stb_gen (
+  i_reset_n,
+  i_clk,
+
+  i_sig,
+  o_sig_stb
+
+);
+
+input wire i_reset_n;
+input wire i_clk;
+input wire i_sig;
+output wire o_sig_stb;
+
+
+reg sig_hold;
+always @(posedge i_clk) begin
+  sig_hold <= i_sig;
+  if (!i_reset_n) begin
+    sig_hold <= 1'b0;
+  end
+end
+
+assign o_sig_stb = i_sig & ~sig_hold;
 
 endmodule

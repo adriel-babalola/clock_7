@@ -1,0 +1,170 @@
+{
+  "creator": "Yosys 0.33 (git sha1 2584903a060)",
+  "modules": {
+    "stb_gen": {
+      "attributes": {
+        "hdlname": "\\stb_gen",
+        "top": "00000000000000000000000000000001",
+        "src": "src/input/clk_gen.v:58.1-82.10"
+      },
+      "ports": {
+        "i_reset_n": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "i_clk": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "i_sig": {
+          "direction": "input",
+          "bits": [ 4 ]
+        },
+        "o_sig_stb": {
+          "direction": "output",
+          "bits": [ 5 ]
+        }
+      },
+      "cells": {
+        "$and$src/input/clk_gen.v:80$4": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "src/input/clk_gen.v:80.20-80.37"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4 ],
+            "B": [ 6 ],
+            "Y": [ 5 ]
+          }
+        },
+        "$not$src/input/clk_gen.v:80$3": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "src/input/clk_gen.v:80.28-80.37"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 7 ],
+            "Y": [ 6 ]
+          }
+        },
+        "$procdff$7": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "src/input/clk_gen.v:73.1-78.4"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 3 ],
+            "D": [ 8 ],
+            "Q": [ 7 ]
+          }
+        },
+        "$procmux$5": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "src/input/clk_gen.v:75.7-75.17|src/input/clk_gen.v:75.3-77.6"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0" ],
+            "B": [ 4 ],
+            "S": [ 2 ],
+            "Y": [ 8 ]
+          }
+        }
+      },
+      "netnames": {
+        "$0\\sig_hold[0:0]": {
+          "hide_name": 1,
+          "bits": [ 8 ],
+          "attributes": {
+            "src": "src/input/clk_gen.v:73.1-78.4"
+          }
+        },
+        "$not$src/input/clk_gen.v:80$3_Y": {
+          "hide_name": 1,
+          "bits": [ 6 ],
+          "attributes": {
+            "src": "src/input/clk_gen.v:80.28-80.37"
+          }
+        },
+        "i_clk": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "src/input/clk_gen.v:67.12-67.17"
+          }
+        },
+        "i_reset_n": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "src/input/clk_gen.v:66.12-66.21"
+          }
+        },
+        "i_sig": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "src/input/clk_gen.v:68.12-68.17"
+          }
+        },
+        "o_sig_stb": {
+          "hide_name": 0,
+          "bits": [ 5 ],
+          "attributes": {
+            "src": "src/input/clk_gen.v:69.13-69.22"
+          }
+        },
+        "sig_hold": {
+          "hide_name": 0,
+          "bits": [ 7 ],
+          "attributes": {
+            "src": "src/input/clk_gen.v:72.5-72.13"
+          }
+        }
+      }
+    }
+  }
+}
