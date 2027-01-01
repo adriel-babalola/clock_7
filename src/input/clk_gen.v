@@ -51,19 +51,50 @@ stb_gen refclk_stb_inst (
 );
 
 
-// TODO: Implement strobe output signals
-
-reg [14:0] counter;
+// Binary counter clocked by the reference strobe. Bit N is a square wave with
+// a period of 2^(N+1) reference ticks. stb_gen turns each rising edge into a
+// single system-clock-wide pulse.
+reg [14:0] refclk_div;
 always @(posedge i_clk) begin
   if (refclk_stb) begin
-    counter <= counter + 15'd1;
+    refclk_div <= refclk_div + 15'd1;
   end
   if (!i_reset_n) begin
-    counter <= 15'b0;
+    refclk_div <= 15'h0;
   end
 end
 
-assign o_1hz_stb = counter[2];
+// 32,768 / 2^15 -> 1Hz
+stb_gen stb_gen_1hz (
+  .i_reset_n (i_reset_n),
+  .i_clk     (i_clk),
+  .i_sig     (refclk_div[14]),
+  .o_sig_stb (o_1hz_stb)
+);
+
+// 32,768 / 2^14 -> 2Hz
+stb_gen stb_gen_slow_clk (
+  .i_reset_n (i_reset_n),
+  .i_clk     (i_clk),
+  .i_sig     (refclk_div[13]),
+  .o_sig_stb (o_slow_set_stb)
+);
+
+// 32,768 / 2^12 -> 8Hz
+stb_gen stb_gen_fast_clk (
+  .i_reset_n (i_reset_n),
+  .i_clk     (i_clk),
+  .i_sig     (refclk_div[11]),
+  .o_sig_stb (o_fast_set_stb)
+);
+
+// 32,768 / 2^4 -> 4.096KHz
+stb_gen stb_gen_debounce_clk (
+  .i_reset_n (i_reset_n),
+  .i_clk     (i_clk),
+  .i_sig     (refclk_div[3]),
+  .o_sig_stb (o_debounce_stb)
+);
 
 endmodule
 

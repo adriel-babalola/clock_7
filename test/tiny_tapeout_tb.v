@@ -108,7 +108,7 @@ module tiny_tapeout_tb ();
   wire VGND = 1'b0;
 `endif
 
-  tt_clock_7 digital_clock (
+  tt_um_clock_7 digital_clock (
 `ifdef GL_TEST
     .VPWR(VPWR),
     .VGND(VGND),

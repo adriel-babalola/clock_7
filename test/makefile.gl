@@ -5,7 +5,7 @@
 SIM ?= icarus
 TOPLEVEL_LANG ?= verilog
 SRC_DIR = $(PWD)/../src
-PROJECT_SOURCES = tt_um_digital_clock_example.v \
+PROJECT_SOURCES = tt_um_clock_7.v \
   clock_wrapper.v \
   input/refclk_sync.v \
   input/clk_gen.v \

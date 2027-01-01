@@ -1,11 +1,11 @@
 /*
- * tt_um_digital_clock_example.v
+ * tt_um_clock_7.v
  * Top level module for the digital clock deisgn
  * Wraps the actual design for use with the TinyTapeout4 template
  */
 `default_nettype none
 
-module tt_clock_7 (
+module tt_um_clock_7 (
     input  wire [7:0] ui_in,    // Dedicated inputs - connected to the input switches
     output wire [7:0] uo_out,   // Dedicated outputs - connected to the 7 segment display
     input  wire [7:0] uio_in,   // IOs: Bidirectional Input path
